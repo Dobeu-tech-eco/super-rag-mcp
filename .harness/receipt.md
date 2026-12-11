@@ -54,3 +54,22 @@ Independent review requested five corrections: SDK minimum, stale lint evidence,
 Independent review and recheck accepted the code changes, SDK minimum, lint remediation and evidence corrections. The final recheck identified the required `index.tq.idmap.json` backup sidecar; the parent added it to the backup table and consistent three-file restore instructions, checked directly against `VectorIndex.load`. This last documentation correction has parent source review, not a third delegated review. Current local result: 99 passed, 1 skipped, Ruff zero findings. Hosted CI and live checks remain unverified. PR handoff is authorized by the user; merges, deployments, moves and archival remain prohibited.
 
 Pre-commit companion was installed and read. Its Husky/npm/Prettier setup does not match this Python-only project; no Node tooling was introduced. Existing Ruff, pytest and diff checks serve as the pre-commit validation.
+
+## 2026-12-11 handoff re-verification
+
+- Jeremy approved running open roadmaps on 2026-12-11 at 14:12 ET. Worktree branch `t3/roadmap-evidence-led-fixes` started at `origin/main` `99c8a2e`.
+- The reviewed fix work is commit `fcda4f0` on `chore/wave1-api-lane-launch`, already merged to `main` by PR #3 (`0411c0e`). No other unmerged reviewed work exists in local branches or worktrees.
+- Regression found: Dependabot PR #5 (`e978241`, merged as `99c8a2e`) changed the reviewed `mcp>=1.30.0,<2` bound to `mcp>=2.3.0,<3`, which reinstates finding R3.
+
+| Check | State | Command | Exit | Result |
+| --- | --- | --- | ---: | --- |
+| Lint | `main` `99c8a2e` | `.venv/bin/ruff check .` | 0 | Zero findings |
+| Unit | `main` `99c8a2e`, mcp 2.3.0 | `.venv/bin/python -m pytest tests/unit -q` | 1 | 96 passed, 3 failed, 1 skipped: both `test_mcp_app.py` tests raise `ModuleNotFoundError: mcp.server.fastmcp`; one chunker test lacks NLTK `stopwords` |
+| Lint | fix, mcp 1.30.0 | `.venv/bin/ruff check .` | 0 | Zero findings |
+| Unit | fix, mcp 1.30.0 | `.venv/bin/python -m pytest tests/unit -q` | 1 | 98 passed, 1 failed, 1 skipped: only the chunker NLTK `stopwords` test |
+| Packages | fix | `uv pip check` | 0 | Compatible |
+| Whitespace | fix | `git diff --check` | 0 | Clean |
+
+- The chunker failure is environmental: this sandbox blocked the NLTK `stopwords` download, and the earlier 99-pass run used a pre-populated `.venv/nltk_data`. Hosted CI is the check for it.
+- The fix restores `mcp>=1.30.0,<2` and adds a Dependabot ignore for `mcp` semver-major updates, so a grouped bump cannot reintroduce R3 without a deliberate migration.
+- Merge, deploy, release tags and branch-protection changes remain with Jeremy. No production access, paid calls or legal-wording changes.
