@@ -7,6 +7,11 @@ updates:
     groups:
       pip-all:
         patterns: ["*"]
+    ignore:
+      # mcp 2.x removed mcp.server.fastmcp, which src/rag/serve/mcp_server.py imports.
+      # Keep the reviewed `mcp>=1.30.0,<2` bound until a deliberate v2 migration.
+      - dependency-name: "mcp"
+        update-types: ["version-update:semver-major"]
     open-pull-requests-limit: 5
   - package-ecosystem: "github-actions"
     directory: "/"
