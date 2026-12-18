@@ -30,7 +30,7 @@ dev = [
 # Cloud connectors (Drive/OneDrive/Gmail/Outlook via Composio). Optional: localfs-only
 # setups don't need it. Install with: uv pip install -e ".[dev,cloud]"
 cloud = [
-    "composio>=0.35.0",
+    "composio>=0.36.0",
 ]
 # MCP server transport. Optional: CLI-only setups don't need it.
 # Install with: uv pip install -e ".[dev,mcp]"
