@@ -7,7 +7,7 @@ dependencies = [
     "pydantic>=2.14.4",
     "pyyaml>=6.0.5",
     "sqlite-utils>=4.4",
-    "pymupdf>=2.2",
+    "pymupdf>=2.3",
     "pdfplumber>=0.11.11",
     "pytesseract>=0.3.13",
     "pdf2image>=1.17.1",
@@ -24,13 +24,13 @@ dev = [
     "pytest>=9.2.0",
     "pytest-asyncio>=1.5.0",
     "pytest-cov>=7.1.0",
-    "ruff>=0.17.7",
+    "ruff>=0.17.8",
     "respx>=0.23.1",
 ]
 # Cloud connectors (Drive/OneDrive/Gmail/Outlook via Composio). Optional: localfs-only
 # setups don't need it. Install with: uv pip install -e ".[dev,cloud]"
 cloud = [
-    "composio>=0.36.2",
+    "composio>=0.37.0",
 ]
 # MCP server transport. Optional: CLI-only setups don't need it.
 # Install with: uv pip install -e ".[dev,mcp]"
