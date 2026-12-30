@@ -40,3 +40,6 @@ Thumbs.db
 .harness/.locks/
 
 .claude/settings.local.json
+
+# uv build output
+dist/
